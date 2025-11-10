@@ -1,0 +1,7 @@
+*.env
+
+.venv
+.idea
+.json
+
+__pycache__
