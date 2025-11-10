@@ -10,8 +10,6 @@ import json
 
 load_dotenv()
 
-MAX_SCROLLS = 2
-
 async def verify(session, url):
     try:
         async with session.get(url, timeout=aiohttp.ClientTimeout(total=5), allow_redirects=True) as r:
@@ -85,16 +83,16 @@ async def process_link(session, url, api_key=None):
         return url, ai_summary
     return None
 
-async def scrape_and_summarize(target_url, api_key=None):
+async def scrape_and_summarize(target_url, api_key=None, max_scrolls=2):
     async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=True, timeout=60000)
+        browser = await p.chromium.launch(headless=False, timeout=60000)
         page = await browser.new_page()
         await page.goto(target_url)
 
         scroll_count = 0
         prev_height = 0
 
-        while scroll_count < MAX_SCROLLS:
+        while scroll_count < max_scrolls:
             print("Scrolling...")
             await page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
             await page.wait_for_timeout(1500)

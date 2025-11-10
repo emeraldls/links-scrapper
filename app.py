@@ -18,14 +18,17 @@ def scrape():
             return jsonify({'error': 'Invalid JSON data'}), 400
             
         target_url = data.get('url', '').strip()
-        api_key = data.get('apiKey', '').strip() or None  
+        api_key = data.get('apiKey', '').strip() or None
+        max_scrolls = int(data.get('maxScrolls', 2))
         
         if not target_url:
             return jsonify({'error': 'URL is required'}), 400
         
+        max_scrolls = max(1, min(max_scrolls, 20))
+        
         loop = asyncio.new_event_loop()
         asyncio.set_event_loop(loop)
-        result = loop.run_until_complete(scrape_and_summarize(target_url, api_key))
+        result = loop.run_until_complete(scrape_and_summarize(target_url, api_key, max_scrolls))
         loop.close()
         
         return jsonify({'links': result})
