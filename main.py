@@ -85,7 +85,8 @@ async def process_link(session, url, api_key=None):
 
 async def scrape_and_summarize(target_url, api_key=None, max_scrolls=2):
     async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=False, timeout=60000)
+        # Always use headless in production
+        browser = await p.chromium.launch(headless=True, timeout=60000)
         page = await browser.new_page()
         await page.goto(target_url)
 

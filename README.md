@@ -5,13 +5,13 @@ Web scraper that extracts links from any website and generates AI-powered summar
 ## Installation
 
 ```bash
-pip install playwright aiohttp beautifulsoup4 langchain-openai flask
+pip install -r requirements.txt
 playwright install chromium
 ```
 
 ## Usage
 
-Start the web server:
+### Development
 
 ```bash
 python app.py
@@ -19,9 +19,22 @@ python app.py
 
 Open http://localhost:5000 and enter:
 - URL to scrape
+- Max scrolls (default: 2)
 - OpenAI API key (optional - leave blank for basic summaries)
 
 Results are saved to `links_data.json`.
+
+### Production Deployment
+
+**Using Docker:**
+
+```bash
+# Build the image
+docker build -t link-scraper .
+
+# Run the container
+docker run -d -p 5000:5000 --name link-scraper link-scraper
+```
 
 ## Privacy
 

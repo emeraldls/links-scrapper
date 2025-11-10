@@ -34,4 +34,6 @@ RUN playwright install-deps chromium
 COPY . .
 
 EXPOSE 5000
-CMD ["python", "app.py"]
+
+# Run with Gunicorn for production
+CMD ["gunicorn", "--config", "gunicorn.conf.py", "app:app"]
